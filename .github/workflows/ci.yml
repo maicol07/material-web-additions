@@ -45,6 +45,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    secrets:
+      gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
     with:
       # npm wants the version without the tag's `v`. npm ships with the runner's Node.js.
       bump: npm version "${VERSION#v}" --no-git-tag-version
